@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  loading: lazy;
+}
+
+/* SEO: Ensure proper heading hierarchy */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+.dark {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* BBCode Styles */
+.bbcode-content {
+  @apply max-w-none;
+  line-height: 1.75;
+  color: inherit;
+}
+
+.bbcode-content p {
+  @apply mb-4;
+}
+
+.bbcode-content h1 {
+  @apply text-3xl font-bold mb-4 mt-6;
+}
+
+.bbcode-content h2 {
+  @apply text-2xl font-bold mb-3 mt-5;
+}
+
+.bbcode-content h3 {
+  @apply text-xl font-bold mb-2 mt-4;
+}
+
+.bbcode-content ul,
+.bbcode-content ol {
+  @apply mb-4 ml-6;
+}
+
+.bbcode-content ul {
+  @apply list-disc;
+}
+
+.bbcode-content ol {
+  @apply list-decimal;
+}
+
+.bbcode-content li {
+  @apply mb-2;
+}
+
+.bbcode-content [b] {
+  @apply font-bold;
+}
+
+.bbcode-content [i] {
+  @apply italic;
+}
+
+.bbcode-content [u] {
+  @apply underline;
+}
+
+.bbcode-content [color] {
+  @apply inline-block;
+}
+
+.bbcode-content [size] {
+  @apply inline-block;
+}
+
+.bbcode-content [url] {
+  @apply text-blue-600 dark:text-blue-400 hover:underline;
+}
+
+.bbcode-content [img] {
+  @apply max-w-full h-auto rounded-lg my-4;
+}
+
+.bbcode-content [code] {
+  @apply bg-gray-100 dark:bg-gray-800 p-2 rounded font-mono text-sm;
+}
+
+.bbcode-content [quote] {
+  @apply border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic my-4;
+}
+
